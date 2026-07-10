@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GoldMiner</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="hud">
+    <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+    <div class="hud-item"><span class="hud-label">STAGE</span><span id="hud-level">1</span></div>
+    <div class="hud-item"><span class="hud-label">GOLD</span><span id="hud-gold">0/0</span></div>
+    <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives">♦♦♦</span></div>
+    <button id="btn-sound" class="hud-btn" title="サウンド切替">🔊</button>
+  </header>
+
+  <div id="stage">
+    <canvas id="game"></canvas>
+
+    <div id="overlay" class="overlay">
+      <div class="overlay-inner">
+        <h1 class="logo">GOLD<span>MINER</span></h1>
+        <p class="tagline">全ての金塊を掘り当て、地上へ脱出せよ。</p>
+
+        <div class="controls-card">
+          <div class="ctrl-row"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd><span>移動 / はしご / ロープ</span></div>
+          <div class="ctrl-row"><kbd>Z</kbd><span>左下を掘る</span></div>
+          <div class="ctrl-row"><kbd>X</kbd><span>右下を掘る</span></div>
+          <div class="ctrl-row"><kbd>P</kbd><span>ポーズ</span><kbd>R</kbd><span>やり直し</span></div>
+        </div>
+
+        <p class="hint">レンガは時間が経つと元に戻る。敵ごと埋めろ。</p>
+        <button id="btn-start" class="btn">ゲーム開始</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="touch" class="touch">
+    <div class="dpad">
+      <button class="tbtn" data-key="ArrowUp">▲</button>
+      <div class="dpad-mid">
+        <button class="tbtn" data-key="ArrowLeft">◀</button>
+        <button class="tbtn" data-key="ArrowDown">▼</button>
+        <button class="tbtn" data-key="ArrowRight">▶</button>
+      </div>
+    </div>
+    <div class="digpad">
+      <button class="tbtn dig" data-key="KeyZ">DIG◣</button>
+      <button class="tbtn dig" data-key="KeyX">◢DIG</button>
+    </div>
+  </div>
+
+  <footer id="site-foot">
+    <a href="article.html">同じゲームを5つのLLMに作らせて、同じ検査を当てた →</a>
+  </footer>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
